@@ -26,7 +26,7 @@ export default function AdminCsvImportModal({ isOpen, onClose, onImportSuccess }
     const handleImport = async () => {
         setErrorMsg('')
         setResultMsg('')
-        const token = localStorage.getItem('brainbuzz_token')
+        const token = localStorage.getItem('brainbuzz_admin_token') || localStorage.getItem('brainbuzz_token')
 
         if (mode === 'file' && !file) {
             setErrorMsg('Please select a CSV file to upload.')

@@ -83,7 +83,7 @@ export default function AdminAiQuestionModal({ isOpen, onClose, categories = [],
 
         try {
             setGenerating(true)
-            const token = localStorage.getItem('brainbuzz_token')
+            const token = localStorage.getItem('brainbuzz_admin_token') || localStorage.getItem('brainbuzz_token')
 
             const response = await api.post(
                 '/admin/questions/generate-ai',

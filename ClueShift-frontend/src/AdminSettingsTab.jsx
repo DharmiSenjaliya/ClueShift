@@ -24,7 +24,7 @@ export default function AdminSettingsTab() {
     const fetchSettings = async () => {
         try {
             setLoading(true)
-            const token = localStorage.getItem('brainbuzz_token')
+            const token = localStorage.getItem('brainbuzz_admin_token') || localStorage.getItem('brainbuzz_token')
             const response = await api.get('/admin/settings', {
                 headers: { Authorization: `Bearer ${token}` },
             })
@@ -53,7 +53,7 @@ export default function AdminSettingsTab() {
 
         try {
             setSaving(true)
-            const token = localStorage.getItem('brainbuzz_token')
+            const token = localStorage.getItem('brainbuzz_admin_token') || localStorage.getItem('brainbuzz_token')
             const response = await api.post('/admin/settings', settings, {
                 headers: { Authorization: `Bearer ${token}` },
             })

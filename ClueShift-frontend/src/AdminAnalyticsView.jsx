@@ -9,7 +9,7 @@ export default function AdminAnalyticsView() {
     const fetchAnalytics = async () => {
         try {
             setLoading(true)
-            const token = localStorage.getItem('brainbuzz_token')
+            const token = localStorage.getItem('brainbuzz_admin_token') || localStorage.getItem('brainbuzz_token')
             const response = await api.get('/admin/analytics', {
                 headers: { Authorization: `Bearer ${token}` },
             })

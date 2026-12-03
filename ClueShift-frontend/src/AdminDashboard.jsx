@@ -93,7 +93,7 @@ const [dailyChallengeForm, setDailyChallengeForm] = useState({
     const handleExportCsv = async () => {
         try {
             setExportingCsv(true)
-            const token = localStorage.getItem('brainbuzz_token')
+            const token = localStorage.getItem('brainbuzz_admin_token') || localStorage.getItem('brainbuzz_token')
             const response = await api.get('/admin/questions/export-csv', {
                 headers: { Authorization: `Bearer ${token}` },
                 params: { token },
@@ -110,7 +110,7 @@ const [dailyChallengeForm, setDailyChallengeForm] = useState({
             document.body.removeChild(a)
         } catch (err) {
             console.error('Export CSV Error:', err)
-            const token = localStorage.getItem('brainbuzz_token')
+            const token = localStorage.getItem('brainbuzz_admin_token') || localStorage.getItem('brainbuzz_token')
             window.open(`${api.defaults.baseURL || '/api'}/admin/questions/export-csv?token=${token}`, '_blank')
         } finally {
             setExportingCsv(false)

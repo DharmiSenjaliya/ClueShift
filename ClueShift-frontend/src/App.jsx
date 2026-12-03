@@ -716,8 +716,8 @@ const fetchPlayerCategories = async (token) => {
 
             setMessage(
                 category === 'all'
-                    ? `No active questions are available in Level ${level}. Add questions for this level in Admin > Question Management.`
-                    : `No active questions are available for this category in Level ${level}. Add questions for this level and category in Admin > Question Management.`
+                    ? `No active questions are available in Level ${level} right now.`
+                    : `No active questions are available for this category in Level ${level} right now.`
             )
         }
     } catch (error) {
@@ -1510,17 +1510,6 @@ const checkAnswer = async () => {
                             {authMode === 'login' ? 'Register' : 'Login'}
                         </button>
                     </p>
-
-                    <button
-                        type="button"
-                        className="dashboard-btn"
-                        onClick={() => {
-                            setShowAdminLogin(true)
-                            setAuthMessage('')
-                        }}
-                    >
-                        🔐 Admin Login
-                    </button>
                 </main>
             </div>
         )
